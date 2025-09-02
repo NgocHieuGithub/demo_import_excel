@@ -1,0 +1,24 @@
+kafka:
+  topic:
+    fault-inform:
+      name: fault_inform
+      group-id: fault_inform
+    notification-inform:
+      name: notification_inform
+      group-id: notification_inform
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    schema-registry: localhost:8081
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+    properties:
+      schema.registry.url: http://localhost:8081
+
+logging:
+  level:
+    org.apache.kafka: WARN
+    org.springframework.kafka: WARN
+    io.confluent.kafka: WARN

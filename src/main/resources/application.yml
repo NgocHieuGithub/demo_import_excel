@@ -1,0 +1,6 @@
+spring:
+  profiles:
+    active: common, kafka
+
+import:
+  excel: table1,table2,table3
